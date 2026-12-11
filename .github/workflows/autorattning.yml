@@ -17,6 +17,12 @@ permissions:
   statuses: write
   checks: write   # detaljerna (varje uppgift med meddelande) till lärarpanelen
 
+# Kursappen pushar ofta. Kommer en ny push medan rättningen körs avbryts den gamla,
+# och bara den senaste rättas.
+concurrency:
+  group: autorattning-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   kontrollera:
     if: github.event.repository.fork || github.event_name == 'workflow_dispatch'
